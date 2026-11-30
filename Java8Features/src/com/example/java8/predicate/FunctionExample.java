@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
+
+import com.example.java8.model.Employee;
 // Function accepts one input and produces one output.
 public class FunctionExample {
 
@@ -50,6 +53,16 @@ public class FunctionExample {
 		Employee employee1 = new Employee(1, "AAA", "IT", 69000);
 		empDetails.accept(employee1);
 
+		Supplier<String> message = () -> "Welcome to Java";
+		System.out.println(message.get()); // Supplier interface contains T get() method
+		
+		Supplier<Integer> number = () -> 100;
+		System.out.println(number.get());
+		System.out.println(number.get());
+		
+		Supplier<Employee> employeeSupplier = () -> new Employee(1, "Geetha", "HR" ,70000);
+		Employee emp = employeeSupplier.get();
+		System.out.println(emp.getName());
 	}
 
 }

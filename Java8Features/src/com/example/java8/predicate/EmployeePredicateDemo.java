@@ -9,6 +9,8 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import com.example.java8.model.Employee;
+
 public class EmployeePredicateDemo {
 
 	public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package com.example.java8.predicate;
+package com.example.java8.model;
 
 public class Employee {
 
