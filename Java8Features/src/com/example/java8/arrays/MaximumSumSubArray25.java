@@ -1,5 +1,6 @@
 package com.example.java8.arrays;
 //Exercise 25 – Maximum sum subarray (Kadane's Algorithm)
+//Dynamic Programming
 /* 
  * At each element, should you:
 	1. Add the current number to the previous currentSum?
