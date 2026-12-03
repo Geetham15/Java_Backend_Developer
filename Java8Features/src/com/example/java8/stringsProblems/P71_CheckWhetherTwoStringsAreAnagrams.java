@@ -9,6 +9,13 @@ import java.util.Arrays;
 	Compare the sorted arrays.
 	If they are equal, the Strings are anagrams.
  */
+
+/* Few list to check
+ * Anagrams
+ * listen - silent, earth - heart, race - care, below - elbow, night - thing, save - vase, state - taste, inch - chin
+ * Anagrams - with space
+ * Dormitory - Dirty Room, School Master - The Classroom, The Eyes - They See, Astronomer - Moon Starer
+ */
 public class P71_CheckWhetherTwoStringsAreAnagrams {
 
 	//Anagrams using sorting
