@@ -23,7 +23,8 @@ public class P7_CheckWhetherTwoStringsAreAnagrams {
 		
 		//Check string length
 		if(str1.length() != str2.length()) {
-			isAnagram = false;
+			System.out.println("The strings are not anagrams");
+		    return;
 		}
 		
 		//count character frequency of first string
