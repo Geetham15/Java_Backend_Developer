@@ -15,8 +15,8 @@ public class ThreadExample {
 			}
 		});
 		t1.start();
-		t2.start(); //- start() creates a new thread of execution
-		//t1.run(); //- run() directly executes like a normal method on the current thread
+		t2.start(); //- start() JVM starts a new thread, and that thread executes run()
+		//t1.run(); //- run() directly executes like a normal method on the current thread (main thread)
 		//Both threads can execute concurrently.
 		//The thread scheduler decides which thread gets CPU time.
 	}
