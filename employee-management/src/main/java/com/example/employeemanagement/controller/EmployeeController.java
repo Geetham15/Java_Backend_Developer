@@ -174,4 +174,8 @@ public class EmployeeController {
 	}
 	**/
 	
+	@DeleteMapping("/{id}/address")
+	public Employee removeEmployeeAddress(@PathVariable Long id) {
+	    return employeeService.removeEmployeeAddress(id);
+	}
 }

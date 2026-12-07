@@ -3,11 +3,14 @@ package com.example.employeemanagement.entity;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -47,6 +50,10 @@ public class Employee {
     @Positive(message="Salary must be greater than zero")
     private BigDecimal salary;
 
+    @OneToOne(cascade = CascadeType.PERSIST) //CascadeType.REMOVE or orphanRemoval = true.
+    @JoinColumn(name = "address_id", unique = true)
+    private Address address;
+    
     // Default constructor
     public Employee() {
     }
@@ -100,4 +107,11 @@ public class Employee {
     public void setSalary(BigDecimal salary) {
         this.salary = salary;
     }
+    public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
 }

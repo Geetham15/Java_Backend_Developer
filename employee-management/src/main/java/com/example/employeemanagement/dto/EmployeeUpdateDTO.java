@@ -25,6 +25,8 @@ public class EmployeeUpdateDTO {
     @Positive(message = "Salary must be greater than zero")
     private BigDecimal salary;
 
+    private AddressDTO address;
+    
     public EmployeeUpdateDTO() {
     }
 
@@ -66,5 +68,13 @@ public class EmployeeUpdateDTO {
 
     public void setSalary(BigDecimal salary) {
         this.salary = salary;
+    }
+    
+    public AddressDTO getAddress() {
+        return address;
+    }
+
+    public void setAddress(AddressDTO address) {
+        this.address = address;
     }
 }

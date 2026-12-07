@@ -14,7 +14,9 @@ import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.example.employeemanagement.entity.Address;
 import com.example.employeemanagement.entity.Employee;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
 import com.example.employeemanagement.repository.EmployeeRepository;
@@ -62,6 +64,7 @@ public class EmployeeService {
 	}
 
 	// Update Employee
+	@Transactional
 	public Employee updateEmployee(Long id, EmployeeUpdateDTO dto) {
 		// Get the current details of the employee
 		Employee employee = employeeRepository.findById(id)
@@ -72,6 +75,21 @@ public class EmployeeService {
 		employee.setEmail(dto.getEmail());
 		employee.setDepartment(dto.getDepartment());
 		employee.setSalary(dto.getSalary());
+		// Update address if provided
+	    if (dto.getAddress() != null) {
+
+	        Address address = employee.getAddress();
+
+	        if (address == null) {
+	            address = new Address();
+	            employee.setAddress(address);
+	        }
+
+	        address.setStreet(dto.getAddress().getStreet());
+	        address.setCity(dto.getAddress().getCity());
+	        address.setState(dto.getAddress().getState());
+	        address.setPostalCode(dto.getAddress().getPostalCode());
+	    }
 		return employeeRepository.save(employee);
 	}
 
@@ -116,11 +134,25 @@ public class EmployeeService {
 	// convert EmployeeCreateDTO into Employee entity
 	public Employee convertToEntity(EmployeeCreateDTO dto) {
 		Employee employee = new Employee();
+		
 		employee.setFirstName(dto.getFirstName());
 		employee.setLastName(dto.getLastName());
 		employee.setEmail(dto.getEmail());
 		employee.setDepartment(dto.getDepartment());
 		employee.setSalary(dto.getSalary());
+		
+		 // Convert AddressDTO into Address entity
+	    if (dto.getAddress() != null) {
+
+	        Address address = new Address();
+
+	        address.setStreet(dto.getAddress().getStreet());
+	        address.setCity(dto.getAddress().getCity());
+	        address.setState(dto.getAddress().getState());
+	        address.setPostalCode(dto.getAddress().getPostalCode());
+
+	        employee.setAddress(address);
+	    }
 		return employee;
 	}
 
@@ -281,5 +313,34 @@ public class EmployeeService {
 		// Fetch paginated results and convert to DTO
 		return employeeRepository.findAll(spec, pageable).map(this::convertToDTO);
 	}
+	
+	@Transactional
+	public void testTransactionRollback(Employee employee) {
 
+	    // Save employee
+	    employeeRepository.save(employee);
+
+	    logger.info("Employee saved temporarily");
+
+	    // Simulate an unexpected failure
+	    throw new RuntimeException("Testing transaction rollback");
+	}
+
+	@Transactional
+	public Employee testTransactionCommit(Employee employee) {
+	    return employeeRepository.save(employee);
+	}
+	
+	@Transactional
+	public Employee removeEmployeeAddress(Long id) {
+
+	    Employee employee = employeeRepository.findById(id)
+	            .orElseThrow(() -> new EmployeeNotFoundException(
+	                    "Employee not found with ID: " + id));
+
+	    employee.setAddress(null);
+
+	    return employee;
+	}
+	
 }
