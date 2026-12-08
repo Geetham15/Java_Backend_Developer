@@ -38,6 +38,12 @@ public class L7_CompletableFutureMethodsExample {
 						(salary, bonus) -> salary + bonus);
 		System.out.println("Total compensation: " + totalSalaryFuture.join());
 
+		CompletableFuture<Double> cfuture =
+			    CompletableFuture.supplyAsync(() -> 75000.0)
+			        .thenApply(salary -> salary * 1.10)			       
+			        .thenApply(salary -> salary + 5000);
+		 			System.out.println("Salary increment " + cfuture.join());
+			        System.out.println("Salary bonus " + cfuture.join());
 	}
 
 }
