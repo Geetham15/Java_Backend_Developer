@@ -11,7 +11,7 @@ public class AtomicIntegerExample {
 		
 		Runnable task = () -> {
 			for(int i=0; i<1000;i++) {
-				counter.incrementAndGet();
+				counter.incrementAndGet(); //increment and return new value
 			}
 		};
 		
