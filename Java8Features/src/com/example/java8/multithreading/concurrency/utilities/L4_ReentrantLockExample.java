@@ -14,13 +14,27 @@ public class L4_ReentrantLockExample {
 	static ReentrantLock lock = new ReentrantLock();
 	
 	public static void increment() {
-		
+		//If Thread 1  holds the lock, thread2 wait until thread1 releases it.
 		lock.lock();
 		try {
 			counter++;
 		}finally {
 			lock.unlock();
 		}
+		
+		//tryLock
+		//If Thread 1 holds the lock and Thread 2 calls lock.tryLock(),
+		//Thread 2 immediately gets false and can continue other work.
+		/*
+		if (lock.tryLock()) {
+		    try {
+		        System.out.println("Lock acquired");
+		    } finally {
+		        lock.unlock();
+		    }
+		} else {
+		    System.out.println("Could not acquire lock. Doing other work.");
+		}*/
 	}
 	
 	public static void main(String[] args) throws InterruptedException {
