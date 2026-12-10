@@ -29,7 +29,7 @@ public class L7_CopyOnWriteArrayListExample {
 		employees.add("John");
 		employees.add("Mary");
 
-		for (String employee : employees) {
+		for (String employee : employees) { //snapshot iteration
 
 			System.out.println("Reading: " + employee);
 
