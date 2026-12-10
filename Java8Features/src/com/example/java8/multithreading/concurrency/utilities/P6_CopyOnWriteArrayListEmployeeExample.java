@@ -17,6 +17,12 @@ package com.example.java8.multithreading.concurrency.utilities;
  * - Clear logging
  * - Concurrent reading and writer behaviour
  */
+
+/*
+ * 	Every successful modification creates a new underlying array and copies the existing elements.
+	For example, if a list contains 10,000 employees, adding one employee requires copying the existing array.
+	That's why CopyOnWriteArrayList is best suited for read-heavy and write-light applications.
+ */
 //Production code practice
 import java.util.concurrent.CopyOnWriteArrayList;
 
