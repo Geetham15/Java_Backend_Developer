@@ -15,6 +15,8 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  */
 public class L5_ReadWriteLockExample {
 
+	//2 read thread and 1 write thread
+	
 	static double salary = 50000;
 	
 	static ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
@@ -40,23 +42,26 @@ public static void updateSalary() {
 		}
 	}
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		
-		Runnable task = () -> {
-			
-			try {
-				readSalary();
-				updateSalary();
-			}catch(Exception ex) {
-				Thread.currentThread().interrupt();
-			}
-		};
-		
-		Thread t1 = new Thread(task);
-		Thread t2 = new Thread(task);
-		
-		t1.start();
-		t2.start();
+		Thread t1 = new Thread(
+	            () -> readSalary(), "Reader-1");
+
+	        Thread t2 = new Thread(
+	            () -> readSalary(), "Reader-2");
+
+	        Thread t3 = new Thread(
+	            () -> updateSalary(), "Writer-1");
+
+	        t1.start();
+	        t2.start();
+	        t3.start();
+
+	        t1.join();
+	        t2.join();
+	        t3.join();
+
+	        System.out.println("Final Salary: " + salary);
 		
 
 	}
