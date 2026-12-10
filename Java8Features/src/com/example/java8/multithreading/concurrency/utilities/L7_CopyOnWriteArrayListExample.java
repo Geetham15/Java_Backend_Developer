@@ -22,25 +22,41 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class L7_CopyOnWriteArrayListExample {
 
 	public static void main(String[] args) {
-		
+
 		CopyOnWriteArrayList<String> employees = new CopyOnWriteArrayList<>();
-		
+
 		employees.add("David");
-        employees.add("John");
-        employees.add("Mary");
+		employees.add("John");
+		employees.add("Mary");
 
-        for (String employee : employees) {
+		for (String employee : employees) {
 
-            System.out.println("Reading: " + employee);
+			System.out.println("Reading: " + employee);
 
-            if (employee.equals("John")) {
-                employees.add("Peter");
-            }
-        }
+			if (employee.equals("John")) {
+				employees.add("Peter"); // Peter was added while iterating, but Peter was not printed during that
+										// iteration.
+			}
+		}
 
-        System.out.println("Final List: " + employees);
-		
+		System.out.println("Final List: " + employees);
 
 	}
+	//output
+	/*
+	 * 	Reading: David
+		Reading: John
+		Reading: Mary
+		Final List: [David, John, Mary, Peter]
+*/
+	 /*
+	  Feature					ArrayList						CopyOnWriteArrayList
+	  ---------------------------------------------------------------------------------
+	Thread-safe					No								Yes
+	Concurrent reads and writes	Not guaranteed safe				Supported
+	Iterator					Not snapshot-based				Snapshot-based
+	Write operation				Modifies existing array			Copies underlying array
+	Best suited for				General-purpose lists			Many reads, few writes
+	  */
 
 }
