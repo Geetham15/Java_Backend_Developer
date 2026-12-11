@@ -4,6 +4,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.example.playwright.base.BaseTest;
+import com.example.playwright.pages.CartPage;
 import com.example.playwright.pages.InventoryPage;
 import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
@@ -54,6 +55,50 @@ public class PlaywrightFirstTest extends BaseTest {
 			    page.locator("[data-test='error']").isVisible(),
 			    "Expected an error message for invalid login"
 			);
+	}
+	
+	@Test
+	public void verifyUserCanAddProductToCart() {
+
+	    // Login
+	    LoginPage loginPage = new LoginPage(page);
+
+	    loginPage.navigateToLoginPage();
+	    loginPage.login("standard_user", "secret_sauce");
+
+	    // Add product to cart
+	    InventoryPage inventoryPage = new InventoryPage(page);
+
+	    inventoryPage.addBackpackToCart();
+
+	    // Wait until the cart badge displays 1
+	    assertThat(page.locator(".shopping_cart_badge"))
+	            .hasText("1");
+	    
+	    // Open shopping cart
+	    inventoryPage.openCart();
+	    
+	    // Verify cart details
+	    CartPage cartPage = new CartPage(page);
+	    
+	    // Wait until exactly one cart item appears
+	    //Playwright auto-retrying assertion
+	    assertThat(page.locator(".cart_item")).hasCount(1);
+	    
+	   /* count() - returns current count immediately.It does not automatically wait for the expected no of elements.
+	    Assert.assertEquals(
+	        cartPage.getCartItemCount(),
+	        1,
+	        "Expected one product in shopping cart"
+	    );
+		*/
+	    
+	    // Verify product name
+	    Assert.assertEquals(
+	        cartPage.getCartItemName(),
+	        "Sauce Labs Backpack",
+	        "Incorrect product in shopping cart"
+	    );
 	}
 }
 //assertThat () - playwright assertThat() provides auto- retrying assertions.. It keeps checking visiblity until the condition

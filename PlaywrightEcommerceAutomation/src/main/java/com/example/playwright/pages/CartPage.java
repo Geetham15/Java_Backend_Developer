@@ -23,6 +23,6 @@ public class CartPage {
 
 	// Return product name
 	public String getCartItemName() {
-		return page.locator(productName).innerHTML();
+		return page.locator(productName).textContent(); //innerText()
 	}
 }

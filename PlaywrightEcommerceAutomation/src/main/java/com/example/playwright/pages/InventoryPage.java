@@ -21,6 +21,11 @@ public class InventoryPage {
 		page.locator("[data-test='add-to-cart-sauce-labs-backpack']").click();
 	}
 	
+	public boolean isBackpackAddedToCart() {
+	    return page.locator(
+	        "[data-test='remove-sauce-labs-backpack']"
+	    ).isVisible();
+	}
 	public void openCart() {
 		page.locator(".shopping_cart_link").click();
 	}
