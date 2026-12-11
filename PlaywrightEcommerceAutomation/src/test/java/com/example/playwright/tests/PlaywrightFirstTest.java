@@ -5,12 +5,16 @@ import org.testng.annotations.Test;
 
 import com.example.playwright.base.BaseTest;
 import com.example.playwright.pages.CartPage;
+import com.example.playwright.pages.CheckoutPage;
 import com.example.playwright.pages.InventoryPage;
 import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
+/*
+ * Login -> Product Inventory -> Shopping cart -> Checkout Information -> Checkout overview -> Order completion
+ */
 public class PlaywrightFirstTest extends BaseTest {
 
 	@Test(
@@ -82,7 +86,8 @@ public class PlaywrightFirstTest extends BaseTest {
 	    CartPage cartPage = new CartPage(page);
 	    
 	    // Wait until exactly one cart item appears
-	    //Playwright auto-retrying assertion
+	    //Playwright auto-retrying assertion.It keeps checking visiblity until the condition
+	    // suceeds or the timeout expires.
 	    assertThat(page.locator(".cart_item")).hasCount(1);
 	    
 	   /* count() - returns current count immediately.It does not automatically wait for the expected no of elements.
@@ -100,6 +105,93 @@ public class PlaywrightFirstTest extends BaseTest {
 	        "Incorrect product in shopping cart"
 	    );
 	}
+	
+	@Test
+	public void verifyUserCanProceedToCheckoutOverview() {
+
+	    LoginPage loginPage = new LoginPage(page);
+	    loginPage.navigateToLoginPage();
+	    loginPage.login("standard_user", "secret_sauce");
+
+	    InventoryPage inventoryPage = new InventoryPage(page);
+	    inventoryPage.addBackpackToCart();
+	    inventoryPage.openCart();
+
+	    CartPage cartPage = new CartPage(page);
+
+	    assertThat(page.locator(".cart_item")).hasCount(1);
+
+	    // Click Checkout
+	    page.locator("#checkout").click();
+
+	    // Enter checkout information
+	    CheckoutPage checkoutPage = new CheckoutPage(page);
+
+	    checkoutPage.fillCheckoutInformation(
+	        "Geetha",
+	        "Anandakumaran",
+	        "T2P 1J9"
+	    );
+
+	    // Verify checkout overview page
+	    assertThat(page).hasURL(
+	        "https://www.saucedemo.com/checkout-step-two.html"
+	    );
+
+	    // Verify product in checkout overview
+	    assertThat(page.locator(".inventory_item_name"))
+	        .hasText("Sauce Labs Backpack");
+	}
+	
+	@Test
+	public void verifyUserCanCompleteOrder() {
+
+	    LoginPage loginPage = new LoginPage(page);
+	    loginPage.navigateToLoginPage();
+	    loginPage.login("standard_user", "secret_sauce");
+
+	    InventoryPage inventoryPage = new InventoryPage(page);
+	    inventoryPage.addBackpackToCart();
+	    inventoryPage.openCart();
+
+	    page.locator("#checkout").click();
+
+	    CheckoutPage checkoutPage = new CheckoutPage(page);
+
+	    checkoutPage.fillCheckoutInformation(
+	        "Geetha",
+	        "Anandakumaran",
+	        "T2P 1J9"
+	    );
+
+	    // Verify checkout overview
+	    assertThat(page).hasURL(
+	        "https://www.saucedemo.com/checkout-step-two.html"
+	    );
+
+	    assertThat(page.locator(".inventory_item_name"))
+	        .hasText("Sauce Labs Backpack");
+
+	    // Verify total price
+	    String totalPrice = checkoutPage.getTotalPrice();
+
+	    Assert.assertTrue(
+	        totalPrice.contains("$"),
+	        "Total price should be displayed"
+	    );
+
+	    // Finish order
+	    checkoutPage.clickFinish();
+
+	    // Verify order confirmation
+	    assertThat(page.locator(".complete-header"))
+	        .hasText("Thank you for your order!");
+
+	    Assert.assertEquals(
+	        checkoutPage.getConfirmationMessage(),
+	        "Thank you for your order!",
+	        "Order confirmation message is incorrect"
+	    );
+	}
+	
 }
-//assertThat () - playwright assertThat() provides auto- retrying assertions.. It keeps checking visiblity until the condition
-// suceeds or the timeout expires.
