@@ -9,25 +9,31 @@ public class ConfigReader {
 	private static final Properties properties = new Properties();
 
 	static {
-		 try (InputStream input = ConfigReader.class
-	                .getClassLoader()
-	                .getResourceAsStream("config.properties")) {
+		try (InputStream input = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties")) {
 
-	            if (input == null) {
-	                throw new RuntimeException(
-	                    "config.properties not found in classpath"
-	                );
-	            }
+			if (input == null) {
+				throw new RuntimeException("config.properties not found in classpath");
+			}
 
-	            properties.load(input);
-	            
+			properties.load(input);
+
 		} catch (IOException e) {
 			throw new RuntimeException("Unable to load config.properties", e);
 		}
 	}
-	
+
 	public static String getProperty(String key) {
-        return properties.getProperty(key);
-    }
-	
+		return properties.getProperty(key);
+	}
+
+	public static String getRequiredProperty(String key) {
+
+		String value = properties.getProperty(key);
+
+		if (value == null || value.trim().isEmpty()) {
+			throw new IllegalStateException("Required configuration property is missing: " + key);
+		}
+		return value.trim();
+	}
+
 }

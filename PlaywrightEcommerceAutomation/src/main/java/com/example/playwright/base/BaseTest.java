@@ -18,9 +18,9 @@ public class BaseTest {
 		
 		playwright = Playwright.create();
 
-	    String browserName = ConfigReader.getProperty("browser");
+	    String browserName = ConfigReader.getRequiredProperty("browser");
 	    boolean headless = Boolean.parseBoolean(
-	        ConfigReader.getProperty("headless")
+	        ConfigReader.getRequiredProperty("headless")
 	    );
 
 	    BrowserType.LaunchOptions options =

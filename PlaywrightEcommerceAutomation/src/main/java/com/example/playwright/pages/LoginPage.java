@@ -20,7 +20,7 @@ public class LoginPage {
 
 	// Navigate to application
 	public void navigateToLoginPage() {
-		page.navigate(ConfigReader.getProperty("baseUrl"));
+		page.navigate(ConfigReader.getRequiredProperty("baseUrl"));
 	}
 
 	// Enter username
