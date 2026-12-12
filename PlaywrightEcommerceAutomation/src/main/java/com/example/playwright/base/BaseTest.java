@@ -3,6 +3,7 @@ package com.example.playwright.base;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import com.example.playwright.utils.ConfigReader;
 import com.microsoft.playwright.*;
 
 public class BaseTest {
@@ -14,10 +15,39 @@ public class BaseTest {
 
 	@BeforeMethod
 	public void setUp() {
+		
 		playwright = Playwright.create();
-		browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-		context = browser.newContext();
-		page = context.newPage();
+
+	    String browserName = ConfigReader.getProperty("browser");
+	    boolean headless = Boolean.parseBoolean(
+	        ConfigReader.getProperty("headless")
+	    );
+
+	    BrowserType.LaunchOptions options =
+	        new BrowserType.LaunchOptions().setHeadless(headless);
+
+	    switch (browserName.toLowerCase()) {
+
+	        case "chromium":
+	            browser = playwright.chromium().launch(options);
+	            break;
+
+	        case "firefox":
+	            browser = playwright.firefox().launch(options);
+	            break;
+
+	        case "webkit":
+	            browser = playwright.webkit().launch(options);
+	            break;
+
+	        default:
+	            throw new IllegalArgumentException(
+	                "Unsupported browser: " + browserName
+	            );
+	    }
+
+	    context = browser.newContext();
+	    page = context.newPage();
 	}
 
 	@AfterMethod

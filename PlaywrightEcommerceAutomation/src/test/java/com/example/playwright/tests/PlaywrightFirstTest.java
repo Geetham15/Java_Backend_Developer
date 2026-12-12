@@ -9,6 +9,7 @@ import com.example.playwright.pages.CheckoutPage;
 import com.example.playwright.pages.InventoryPage;
 import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
+import com.example.playwright.utils.ConfigReader;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -22,9 +23,12 @@ public class PlaywrightFirstTest extends BaseTest {
 			)
 	public void verifyProductListing() {
 
+		String username = ConfigReader.getProperty("username");
+		String password = ConfigReader.getProperty("password");
+		
 		LoginPage loginPage = new LoginPage(page);
 		loginPage.navigateToLoginPage();
-		loginPage.login("standard_user", "secret_sauce");
+		loginPage.login(username, password);
 
 		InventoryPage inventoryPage = new InventoryPage(page);
 
@@ -64,11 +68,14 @@ public class PlaywrightFirstTest extends BaseTest {
 	@Test
 	public void verifyUserCanAddProductToCart() {
 
+		String username = ConfigReader.getProperty("username");
+		String password = ConfigReader.getProperty("password");
+		
 	    // Login
 	    LoginPage loginPage = new LoginPage(page);
 
 	    loginPage.navigateToLoginPage();
-	    loginPage.login("standard_user", "secret_sauce");
+	    loginPage.login(username, password);
 
 	    // Add product to cart
 	    InventoryPage inventoryPage = new InventoryPage(page);
@@ -108,10 +115,13 @@ public class PlaywrightFirstTest extends BaseTest {
 	
 	@Test
 	public void verifyUserCanProceedToCheckoutOverview() {
+		
+		String username = ConfigReader.getProperty("username");
+		String password = ConfigReader.getProperty("password");
 
 	    LoginPage loginPage = new LoginPage(page);
 	    loginPage.navigateToLoginPage();
-	    loginPage.login("standard_user", "secret_sauce");
+	    loginPage.login(username, password);
 
 	    InventoryPage inventoryPage = new InventoryPage(page);
 	    inventoryPage.addBackpackToCart();
@@ -145,10 +155,13 @@ public class PlaywrightFirstTest extends BaseTest {
 	
 	@Test
 	public void verifyUserCanCompleteOrder() {
+		
+		String username = ConfigReader.getProperty("username");
+		String password = ConfigReader.getProperty("password");
 
 	    LoginPage loginPage = new LoginPage(page);
 	    loginPage.navigateToLoginPage();
-	    loginPage.login("standard_user", "secret_sauce");
+	    loginPage.login(username, password);
 
 	    InventoryPage inventoryPage = new InventoryPage(page);
 	    inventoryPage.addBackpackToCart();

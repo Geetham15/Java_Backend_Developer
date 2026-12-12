@@ -1,5 +1,6 @@
 package com.example.playwright.pages;
 
+import com.example.playwright.utils.ConfigReader;
 import com.microsoft.playwright.Page;
 
 public class LoginPage {
@@ -19,7 +20,7 @@ public class LoginPage {
 
 	// Navigate to application
 	public void navigateToLoginPage() {
-		page.navigate("https://www.saucedemo.com/");
+		page.navigate(ConfigReader.getProperty("baseUrl"));
 	}
 
 	// Enter username
