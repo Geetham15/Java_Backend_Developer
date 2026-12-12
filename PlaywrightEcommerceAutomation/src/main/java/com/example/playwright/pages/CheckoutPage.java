@@ -1,9 +1,15 @@
 package com.example.playwright.pages;
 
+import org.apache.logging.log4j.Logger;
+
+import com.example.playwright.utils.LoggerUtil;
 import com.microsoft.playwright.Page;
 
 public class CheckoutPage {
 
+	private static final Logger logger =
+	        LoggerUtil.getLogger(CheckoutPage.class);
+	
 	private final Page page;
 
     public CheckoutPage(Page page) {
@@ -36,9 +42,12 @@ public class CheckoutPage {
     public void fillCheckoutInformation(
             String firstName, String lastName, String postalCode) {
 
+    	logger.info("Entering checkout information");
         enterFirstName(firstName);
         enterLastName(lastName);
         enterPostalCode(postalCode);
+        logger.info("Submitting checkout information");
+        
         clickContinue();
     }
     
@@ -47,10 +56,12 @@ public class CheckoutPage {
     }
 
     public void clickFinish() {
+    	logger.info("Completing the order");
         page.locator(finishButton).click();
     }
 
     public String getConfirmationMessage() {
+    	logger.info("Retrieving order confirmation message");
         return page.locator(confirmationMessage).textContent();
     }
 }
