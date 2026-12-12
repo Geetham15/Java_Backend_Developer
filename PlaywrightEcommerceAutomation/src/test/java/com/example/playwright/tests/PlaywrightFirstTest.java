@@ -9,6 +9,7 @@ import com.example.playwright.pages.CheckoutPage;
 import com.example.playwright.pages.InventoryPage;
 import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
+import com.example.playwright.testdata.TestDataReader;
 import com.example.playwright.utils.ConfigReader;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -23,8 +24,8 @@ public class PlaywrightFirstTest extends BaseTest {
 			)
 	public void verifyProductListing() {
 
-		String username = ConfigReader.getProperty("username");
-		String password = ConfigReader.getProperty("password");
+		String username = TestDataReader.getTestData("valid.username");
+		String password = TestDataReader.getTestData("valid.password");
 		
 		LoginPage loginPage = new LoginPage(page);
 		loginPage.navigateToLoginPage();
@@ -68,8 +69,8 @@ public class PlaywrightFirstTest extends BaseTest {
 	@Test
 	public void verifyUserCanAddProductToCart() {
 
-		String username = ConfigReader.getProperty("username");
-		String password = ConfigReader.getProperty("password");
+		String username = TestDataReader.getTestData("valid.username");
+		String password = TestDataReader.getTestData("valid.password");
 		
 	    // Login
 	    LoginPage loginPage = new LoginPage(page);
@@ -116,8 +117,8 @@ public class PlaywrightFirstTest extends BaseTest {
 	@Test
 	public void verifyUserCanProceedToCheckoutOverview() {
 		
-		String username = ConfigReader.getProperty("username");
-		String password = ConfigReader.getProperty("password");
+		String username = TestDataReader.getTestData("valid.username");
+		String password = TestDataReader.getTestData("valid.password");
 
 	    LoginPage loginPage = new LoginPage(page);
 	    loginPage.navigateToLoginPage();
@@ -156,8 +157,8 @@ public class PlaywrightFirstTest extends BaseTest {
 	@Test
 	public void verifyUserCanCompleteOrder() {
 		
-		String username = ConfigReader.getProperty("username");
-		String password = ConfigReader.getProperty("password");
+		String username = TestDataReader.getTestData("valid.username");
+		String password = TestDataReader.getTestData("valid.password");
 
 	    LoginPage loginPage = new LoginPage(page);
 	    loginPage.navigateToLoginPage();
