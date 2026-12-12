@@ -5,6 +5,8 @@ import org.apache.logging.log4j.Logger;
 import com.example.playwright.utils.LoggerUtil;
 import com.microsoft.playwright.Page;
 
+import io.qameta.allure.Step;
+
 public class CheckoutPage {
 
 	private static final Logger logger =
@@ -23,23 +25,29 @@ public class CheckoutPage {
     private final String finishButton = "#finish";
     private final String confirmationMessage = ".complete-header";
     
+    @Step("Enter first name")
     public void enterFirstName(String firstName) {
         page.locator(firstNameField).fill(firstName);
     }
 
+    @Step("Enter last name")
     public void enterLastName(String lastName) {
         page.locator(lastNameField).fill(lastName);
     }
 
+    @Step("Enter postal code")
     public void enterPostalCode(String postalCode) {
         page.locator(postalCodeField).fill(postalCode);
     }
 
+    @Step("Click checkout Continue button")
     public void clickContinue() {
     	logger.info("Clicking checkout Continue button");
         page.locator(continueButton).click();
+        page.waitForURL("**/checkout-step-two.html");
     }
 
+    @Step("Fill checkout information")
     public void fillCheckoutInformation(
             String firstName, String lastName, String postalCode) {
 
@@ -60,11 +68,13 @@ public class CheckoutPage {
         return page.locator(".summary_total_label").textContent();
     }
 
+    @Step("Click Finish to complete the order")
     public void clickFinish() {
     	logger.info("Completing the order");
         page.locator(finishButton).click();
     }
 
+    @Step("Retrieve order confirmation message")
     public String getConfirmationMessage() {
     	logger.info("Retrieving order confirmation message");
         return page.locator(confirmationMessage).textContent();

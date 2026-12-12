@@ -1,7 +1,10 @@
 package com.example.playwright.tests;
+import io.qameta.allure.testng.AllureTestNg;
+
 
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.example.playwright.base.BaseTest;
@@ -11,14 +14,19 @@ import com.example.playwright.pages.InventoryPage;
 import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
 import com.example.playwright.testdata.TestDataReader;
-import com.example.playwright.utils.ConfigReader;
 import com.example.playwright.utils.LoggerUtil;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 /*
  * Login -> Product Inventory -> Shopping cart -> Checkout Information -> Checkout overview -> Order completion
  */
+@Listeners(AllureTestNg.class)
 public class PlaywrightFirstTest extends BaseTest {
 
 	@Test(
@@ -49,6 +57,10 @@ public class PlaywrightFirstTest extends BaseTest {
 			dataProvider = "invalidLoginData",
 		    dataProviderClass = LoginTestData.class
 			)
+	@Feature("Login")
+	@Story("Invalid login credentials")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Verify that users cannot log in with invalid credentials.")
 	public void verifyInvalidLogin(String username, String password, String expectedErrorMessage) {
 		LoginPage loginPage = new LoginPage(page);
 		loginPage.navigateToLoginPage();
@@ -181,10 +193,9 @@ public class PlaywrightFirstTest extends BaseTest {
 	    );
 	    
 	    if (page.locator("[data-test='error']").isVisible()) {
-	        System.out.println(
-	            "Checkout error: " +
-	            checkoutPage.getCheckoutErrorMessage()
-	        );
+	    	String errorMessage = checkoutPage.getCheckoutErrorMessage();
+
+	        Assert.fail("Checkout failed: " + errorMessage);
 	    }
 
 	    // Verify checkout overview

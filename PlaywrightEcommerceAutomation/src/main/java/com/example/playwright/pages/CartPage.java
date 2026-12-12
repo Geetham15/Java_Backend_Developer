@@ -1,6 +1,7 @@
 package com.example.playwright.pages;
 
 import org.apache.logging.log4j.Logger;
+import io.qameta.allure.Step;
 
 import com.example.playwright.utils.LoggerUtil;
 import com.microsoft.playwright.Page;
@@ -23,12 +24,14 @@ public class CartPage {
     private final String productName = ".inventory_item_name";
     
     // Return number of products in cart
+    @Step("Get number of products in shopping cart")
 	public int getCartItemCount() {
 		 logger.info("Getting cart item count");
 		return page.locator(cartItems).count();
 	}
 
 	// Return product name
+    @Step("Get product name from shopping cart")
 	public String getCartItemName() {
 		logger.info("Getting cart item name");
 		return page.locator(productName).textContent(); //innerText()
