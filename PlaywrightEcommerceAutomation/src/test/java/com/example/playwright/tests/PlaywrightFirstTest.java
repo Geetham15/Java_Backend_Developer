@@ -208,4 +208,16 @@ public class PlaywrightFirstTest extends BaseTest {
 	    );
 	}
 	
+	/*
+	@Test
+	public void verifyScreenshotOnFailure() {
+
+	    page.navigate(
+	        ConfigReader.getRequiredProperty("baseUrl")
+	    );
+
+	    Assert.fail("Intentional failure to test screenshot capture");
+	}
+	*/
+	
 }

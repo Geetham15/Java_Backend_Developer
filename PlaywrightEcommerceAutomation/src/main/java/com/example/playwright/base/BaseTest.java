@@ -2,9 +2,13 @@ package com.example.playwright.base;
 
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.ITestResult;
 
 import com.example.playwright.utils.ConfigReader;
+import com.example.playwright.utils.ScreenshotUtil;
 import com.microsoft.playwright.*;
+
+
 
 public class BaseTest {
 
@@ -51,8 +55,17 @@ public class BaseTest {
 	}
 
 	@AfterMethod
-	public void tearDown() {
+	public void tearDown(ITestResult result) { //provides information about test execution
 
+		if(result.getStatus() == ITestResult.FAILURE) {
+			
+			System.out.println("Test failed: " + result.getName()); //returns test method name
+			
+			if(page != null) {
+				ScreenshotUtil.captureScreenshot(page, result.getName());
+			}
+		}
+		
 		if (context != null) {
 			context.clock();
 		}
