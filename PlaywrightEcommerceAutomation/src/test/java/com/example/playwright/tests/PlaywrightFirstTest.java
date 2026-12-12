@@ -1,5 +1,6 @@
 package com.example.playwright.tests;
 
+import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -11,6 +12,7 @@ import com.example.playwright.pages.LoginPage;
 import com.example.playwright.testdata.LoginTestData;
 import com.example.playwright.testdata.TestDataReader;
 import com.example.playwright.utils.ConfigReader;
+import com.example.playwright.utils.LoggerUtil;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -219,5 +221,19 @@ public class PlaywrightFirstTest extends BaseTest {
 	    Assert.fail("Intentional failure to test screenshot capture");
 	}
 	*/
+	
+	@Test
+	public void verifyLoggerConfiguration() {
+
+	    Logger logger = LoggerUtil.getLogger(
+	        PlaywrightFirstTest.class
+	    );
+
+	    logger.info("Playwright automation test started");
+	    logger.debug("This is a debug message");
+	    logger.warn("This is a warning message");
+	    logger.error("This is an error message");
+	}
+	//you can see the messages in target/logs/automation.log
 	
 }

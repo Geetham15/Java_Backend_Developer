@@ -8,9 +8,14 @@ import com.example.playwright.utils.ConfigReader;
 import com.example.playwright.utils.ScreenshotUtil;
 import com.microsoft.playwright.*;
 
+import java.nio.file.Path;
 
+import org.apache.logging.log4j.Logger;
+import com.example.playwright.utils.LoggerUtil;
 
 public class BaseTest {
+
+	private static final Logger logger = LoggerUtil.getLogger(BaseTest.class);
 
 	protected Playwright playwright;
 	protected Browser browser;
@@ -19,62 +24,82 @@ public class BaseTest {
 
 	@BeforeMethod
 	public void setUp() {
-		
+
+		logger.info("Initializing Playwright");
+
 		playwright = Playwright.create();
 
-	    String browserName = ConfigReader.getRequiredProperty("browser");
-	    boolean headless = Boolean.parseBoolean(
-	        ConfigReader.getRequiredProperty("headless")
-	    );
+		String browserName = ConfigReader.getRequiredProperty("browser");
+		boolean headless = Boolean.parseBoolean(ConfigReader.getRequiredProperty("headless"));
 
-	    BrowserType.LaunchOptions options =
-	        new BrowserType.LaunchOptions().setHeadless(headless);
+		logger.info("Launching browser: {}", browserName);
 
-	    switch (browserName.toLowerCase()) {
+		BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(headless);
 
-	        case "chromium":
-	            browser = playwright.chromium().launch(options);
-	            break;
+		switch (browserName.toLowerCase()) {
 
-	        case "firefox":
-	            browser = playwright.firefox().launch(options);
-	            break;
+		case "chromium":
+			browser = playwright.chromium().launch(options);
+			break;
 
-	        case "webkit":
-	            browser = playwright.webkit().launch(options);
-	            break;
+		case "firefox":
+			browser = playwright.firefox().launch(options);
+			break;
 
-	        default:
-	            throw new IllegalArgumentException(
-	                "Unsupported browser: " + browserName
-	            );
-	    }
+		case "webkit":
+			browser = playwright.webkit().launch(options);
+			break;
 
-	    context = browser.newContext();
-	    page = context.newPage();
+		default:
+			throw new IllegalArgumentException("Unsupported browser: " + browserName);
+		}
+
+		context = browser.newContext();
+		page = context.newPage();
+
+		logger.info("Browser initialized successfully");
 	}
 
 	@AfterMethod
-	public void tearDown(ITestResult result) { //provides information about test execution
+	public void tearDown(ITestResult result) {
 
-		if(result.getStatus() == ITestResult.FAILURE) {
-			
-			System.out.println("Test failed: " + result.getName()); //returns test method name
-			
-			if(page != null) {
-				ScreenshotUtil.captureScreenshot(page, result.getName());
+		if (result.getStatus() == ITestResult.SUCCESS) {
+
+			logger.info("Test passed: {}", result.getName());
+
+		} else if (result.getStatus() == ITestResult.FAILURE) {
+
+			logger.error("Test failed: {}", result.getName());
+
+			if (page != null) {
+				try {
+					Path screenshotPath = ScreenshotUtil.captureScreenshot(page, result.getName());
+
+					logger.info("Failure screenshot saved: {}", screenshotPath.toAbsolutePath());
+
+				} catch (Exception e) {
+					logger.error("Unable to capture failure screenshot", e);
+				}
 			}
+
+		} else if (result.getStatus() == ITestResult.SKIP) {
+
+			logger.warn("Test skipped: {}", result.getName());
 		}
-		
+
 		if (context != null) {
-			context.clock();
+			context.close();
+			logger.info("Browser context closed");
 		}
+
 		if (browser != null) {
 			browser.close();
+			logger.info("Browser closed");
 		}
 
 		if (playwright != null) {
 			playwright.close();
+			logger.info("Playwright closed");
 		}
 	}
 
