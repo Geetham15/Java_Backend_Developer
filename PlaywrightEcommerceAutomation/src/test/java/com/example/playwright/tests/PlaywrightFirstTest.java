@@ -49,17 +49,17 @@ public class PlaywrightFirstTest extends BaseTest {
 			dataProvider = "invalidLoginData",
 		    dataProviderClass = LoginTestData.class
 			)
-	public void verifyInvalidLogin(String username, String password) {
+	public void verifyInvalidLogin(String username, String password, String expectedErrorMessage) {
 		LoginPage loginPage = new LoginPage(page);
 		loginPage.navigateToLoginPage();
-		loginPage.login("standard_user", "wrongpassword");
+		loginPage.login(username, password);
 		
 		// Verify error message is displayed
 		assertThat(page.locator("[data-test='error']")).isVisible();
 			
 		// Retrieve actual error message
 		String actualErrorMessage = loginPage.getLoginErrorMessage();
-		String expectedErrorMessage = "Epic sadface: Username and password do not match any user in this service";
+
 		Assert.assertEquals(actualErrorMessage, expectedErrorMessage, "Incorrect login error message");
 		
 		Assert.assertTrue(
@@ -179,6 +179,13 @@ public class PlaywrightFirstTest extends BaseTest {
 	        "Anandakumaran",
 	        "T2P 1J9"
 	    );
+	    
+	    if (page.locator("[data-test='error']").isVisible()) {
+	        System.out.println(
+	            "Checkout error: " +
+	            checkoutPage.getCheckoutErrorMessage()
+	        );
+	    }
 
 	    // Verify checkout overview
 	    assertThat(page).hasURL(

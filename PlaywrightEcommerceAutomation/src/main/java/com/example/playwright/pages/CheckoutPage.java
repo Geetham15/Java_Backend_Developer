@@ -36,6 +36,7 @@ public class CheckoutPage {
     }
 
     public void clickContinue() {
+    	logger.info("Clicking checkout Continue button");
         page.locator(continueButton).click();
     }
 
@@ -49,6 +50,10 @@ public class CheckoutPage {
         logger.info("Submitting checkout information");
         
         clickContinue();
+    }
+    
+    public String getCheckoutErrorMessage() {
+        return page.locator("[data-test='error']").textContent();
     }
     
     public String getTotalPrice() {
