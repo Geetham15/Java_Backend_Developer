@@ -1,0 +1,29 @@
+
+# Maven generated files
+target/
+allure-results/
+allure-report/
+
+# Log files
+*.log
+logs/
+
+# Screenshots
+screenshots/
+
+# Eclipse IDE
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
