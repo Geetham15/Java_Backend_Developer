@@ -16,6 +16,7 @@ import com.example.playwright.testdata.LoginTestData;
 import com.example.playwright.testdata.TestDataReader;
 import com.example.playwright.utils.LoggerUtil;
 import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
@@ -57,10 +58,12 @@ public class PlaywrightFirstTest extends BaseTest {
 			dataProvider = "invalidLoginData",
 		    dataProviderClass = LoginTestData.class
 			)
+	@Epic("E-commerce Application")
 	@Feature("Login")
 	@Story("Invalid login credentials")
 	@Severity(SeverityLevel.CRITICAL)
-	@Description("Verify that users cannot log in with invalid credentials.")
+	@Description("Verify that the application displays an appropriate error message "
+	        + "when a user attempts to log in with an invalid password.")
 	public void verifyInvalidLogin(String username, String password, String expectedErrorMessage) {
 		LoginPage loginPage = new LoginPage(page);
 		loginPage.navigateToLoginPage();
@@ -80,7 +83,12 @@ public class PlaywrightFirstTest extends BaseTest {
 			);
 	}
 	
-	@Test
+	@Test(description="User add product to the cart")
+	@Epic("E-commerce Application")
+	@Feature("Add Product to cart")
+	@Story("Invalid login credentials")
+	@Severity(SeverityLevel.CRITICAL)
+	@Description("Verify user added one item to the cart and the product is Sauce Labs Backpack")
 	public void verifyUserCanAddProductToCart() {
 
 		String username = TestDataReader.getTestData("valid.username");
@@ -253,5 +261,16 @@ public class PlaywrightFirstTest extends BaseTest {
 	    logger.error("This is an error message");
 	}
 	//you can see the messages in target/logs/automation.log
+	
+	
+	@Test
+	public void verifyAllureFailureScreenshot() {
+
+		Logger logger = LoggerUtil.getLogger(
+		        PlaywrightFirstTest.class
+		    );
+
+	    Assert.fail("Intentional failure to verify screenshot attachment");
+	}
 	
 }

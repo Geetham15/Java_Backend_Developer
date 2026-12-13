@@ -27,7 +27,19 @@ public class CheckoutPage {
     
     @Step("Enter first name")
     public void enterFirstName(String firstName) {
+    	page.locator(firstNameField).waitFor();
         page.locator(firstNameField).fill(firstName);
+        String actualValue =
+                page.locator(firstNameField).inputValue();
+
+            logger.info("Browser: WebKit - First name entered: {}", actualValue);
+
+            if (!firstName.equals(actualValue)) {
+                throw new AssertionError(
+                    "First name was not entered correctly. Expected: "
+                    + firstName + ", Actual: " + actualValue
+                );
+            }
     }
 
     @Step("Enter last name")
@@ -42,7 +54,18 @@ public class CheckoutPage {
 
     @Step("Click checkout Continue button")
     public void clickContinue() {
-    	logger.info("Clicking checkout Continue button");
+    	
+    	logger.info("Verifying checkout fields before submission");
+
+        logger.info("First name: {}",
+            page.locator(firstNameField).inputValue());
+
+        logger.info("Last name: {}",
+            page.locator(lastNameField).inputValue());
+
+        logger.info("Postal code: {}",
+            page.locator(postalCodeField).inputValue());
+        logger.info("Clicking checkout Continue button");
         page.locator(continueButton).click();
         page.waitForURL("**/checkout-step-two.html");
     }
