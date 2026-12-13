@@ -30,3 +30,5 @@ Thumbs.db
 
 # Allure local Node.js installation
 .allure/
+# TestNG generated reports
+test-output/
