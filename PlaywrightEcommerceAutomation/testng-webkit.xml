@@ -1,0 +1,19 @@
+<!--  <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd"> -->
+
+<suite name="WebKit Checkout Suite">
+
+    <test name="WebKit Checkout Test">
+
+        <parameter name="browser" value="webkit"/>
+
+        <classes>
+            <class name="com.example.playwright.tests.PlaywrightFirstTest">
+                <methods>
+                    <include name="verifyUserCanCompleteOrder"/>
+                </methods>
+            </class>
+        </classes>
+
+    </test>
+
+</suite>
