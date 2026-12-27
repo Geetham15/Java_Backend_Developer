@@ -27,6 +27,8 @@ public class P5_HeapMonitoringExample {
 
 		System.out.println("Committed Heap: " + totalMemory / (1024 * 1024) + " MB");
 
+		System.out.println("Free Heap: " + freeMemory / (1024 * 1024) + " MB");
+
 		System.out.println("Used Heap: " + usedMemory / (1024 * 1024) + " MB");
 
 	}

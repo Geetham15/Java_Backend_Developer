@@ -47,7 +47,7 @@ public class P4_GCLoggingExample {
             // Allocate approximately 100 KB per iteration
             byte[] employeeData = new byte[100 * 1024];
 
-            if (i % 100 == 0) {
+            if (i % 500 == 0) {
                 System.out.println("Created " + i + " objects");
             }
 
