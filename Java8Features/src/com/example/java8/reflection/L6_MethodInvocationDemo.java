@@ -2,8 +2,6 @@ package com.example.java8.reflection;
 
 import java.lang.reflect.Method;
 
-import com.example.java8.model.Employee;
-
 /*
  Try invoking these methods dynamically:
 1. setName(String name)

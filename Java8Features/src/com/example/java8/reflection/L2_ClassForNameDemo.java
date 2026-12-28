@@ -5,7 +5,7 @@ public class L2_ClassForNameDemo {
 	public static void main(String[] args) throws ClassNotFoundException {
 
 		// Fully qualified class name
-        String className = "com.example.java8.model.Employee";
+        String className = "com.example.java8.reflection.Employee";
 
         // Load class dynamically
         Class<?> clazz = Class.forName(className);

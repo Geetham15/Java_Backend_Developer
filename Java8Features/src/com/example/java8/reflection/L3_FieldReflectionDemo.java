@@ -2,7 +2,6 @@ package com.example.java8.reflection;
 
 import java.lang.reflect.Field;
 
-import com.example.java8.model.Employee;
 //In real Java applications, frameworks such as Spring and Hibernate inspect fields
 //and their properties using reflection.
 public class L3_FieldReflectionDemo {

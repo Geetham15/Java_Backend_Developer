@@ -2,8 +2,6 @@ package com.example.java8.reflection;
 
 import java.lang.reflect.Method;
 
-import com.example.java8.model.Employee;
-
 public class L7_PrivateMethodInvocationDemo {
 
 	public static void main(String[] args) throws Exception {

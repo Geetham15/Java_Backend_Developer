@@ -2,8 +2,6 @@ package com.example.java8.reflection;
 
 import java.lang.reflect.Field;
 
-import com.example.java8.model.Employee;
-
 public class L4_FieldAccessDemo {
 
 	public static void main(String[] args) throws Exception {

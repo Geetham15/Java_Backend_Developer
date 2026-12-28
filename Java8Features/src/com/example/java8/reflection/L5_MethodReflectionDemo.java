@@ -4,8 +4,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
-import com.example.java8.model.Employee;
-
 public class L5_MethodReflectionDemo {
 
 	public static void main(String[] args) throws Exception, InvocationTargetException {

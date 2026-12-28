@@ -1,7 +1,5 @@
 package com.example.java8.reflection;
 
-import com.example.java8.model.Employee;
-
 public class L1_ClassMetadataDemo {
 
 	public static void main(String[] args) {
