@@ -2,9 +2,17 @@
 .metadata/
 .recommenders/
 .settings/
+.classpath
+.project
+
+# IntelliJ IDEA
+.idea/
+*.iml
 
 # Java compiled files
 *.class
+*.log
+gc.log*
 bin/
 
 # Maven build output
